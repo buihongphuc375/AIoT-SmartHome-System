@@ -1,0 +1,66 @@
+CREATE DATABASE SmartHome;
+GO
+
+USE SmartHome;
+GO
+
+
+CREATE TABLE B00Log_Fire
+(
+    id INT PRIMARY KEY IDENTITY(1,1),
+
+    ThoiGian DATETIME DEFAULT GETDATE(),
+
+    NhietDo FLOAT,
+    DoAm FLOAT,
+
+    Gas FLOAT,
+    MQ7_CO FLOAT,
+
+    TrangThaiLua NVARCHAR(50),
+
+    TrangThaiDuDoanAI NVARCHAR(100)
+);
+GO
+
+
+
+CREATE TABLE B00Log_Door
+(
+    id INT PRIMARY KEY IDENTITY(1,1),
+
+    ThoiGian DATETIME DEFAULT GETDATE(),
+
+    TrangThaiTheTu NVARCHAR(100),
+
+    TrangThaiKhuonMat NVARCHAR(100)
+);
+GO
+
+CREATE TABLE B30EnergyDay
+(
+    id INT PRIMARY KEY IDENTITY(1,1),
+
+    ThoiGian DATETIME DEFAULT GETDATE(),
+
+    DienNangTheoNgay FLOAT,
+
+    DienNangTheoThang FLOAT,
+
+    TienDien FLOAT
+);
+GO
+
+
+
+CREATE TABLE B30EnergyMonth
+(
+    id INT PRIMARY KEY IDENTITY(1,1),
+
+    Thang NVARCHAR(20),
+
+    DienNangTieuThu FLOAT,
+
+    TienDien FLOAT
+);
+GO
